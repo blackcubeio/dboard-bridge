@@ -9,7 +9,7 @@
 | Namespace | `Blackcube\DboardBridge` |
 | Class | `DboardBridge::handle(string $rootPath, bool $debug = false, string $configDirectory = 'config', ?ServerRequestInterface $request = null): ResponseInterface` (`src/DboardBridge.php:44-58`), the only class |
 | Config | config-plugin (`config/configuration.php:12-21`): group `di` → `config/common/di/*.php` (`logger.php`, `rbac.php`), group `di-web` → `$di` + `config/web/di/*.php` (`application.php`, `http.php`, `router.php`) |
-| Requires | PHP ^8.2, `blackcube/dboard` ^1.0, `blackcube/assets` ^1.0, `httpsoft/http-message` ^1.1, `yiisoft/config` ^1.6, `csrf` ^2.2, `data-response` ^2.2, `log` ^2.2 + `log-target-file` ^3.1, `rbac-db` ^2.1, `request-provider` ^1.3, `session` ^3.0, `yii-runner-http` ^3.2, `yii-view-renderer` ^7.4 (`composer.json:27-42`) |
+| Requires | PHP ^8.2, `blackcube/dboard` ^1.0, `blackcube/assets` ^1.0, `httpsoft/http-message` ^1.1, `psr/http-message` ^2.0, `psr/log` ^3.0, `yiisoft/config` ^1.6, `csrf` ^2.2, `data-response` ^2.2, `log` ^2.2 + `log-target-file` ^3.1, `rbac-db` ^2.1, `request-provider` ^1.3, `router` ^4.0, `session` ^3.0, `yii-runner-http` ^3.2, `yii-view-renderer` ^7.4 (`composer.json:27-45`) |
 | License | BSD-3-Clause |
 
 ## Rules
