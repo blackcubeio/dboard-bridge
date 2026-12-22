@@ -23,7 +23,7 @@ DboardBridge::handle(
 | `config/web/di/router.php:20-27` | `di-web` | `RouteCollectionInterface` → `RouteCollection` over a `RouteCollector` fed with `$config->get('routes')` |
 | `config/web/di/application.php:24-41` | `di-web` | `Yiisoft\Yii\Http\Application` with `NotFoundHandler` as fallback and the `MiddlewareDispatcher` stack `ErrorCatcher`, `SessionMiddleware`, `MultiVerbParserMiddleware`, `ContentNegotiatorDataResponseMiddleware`, `RequestCatcherMiddleware`, `Router` |
 
-Not bound here, so provided by dboard's own config-plugin or by the host: the `blackcube/dboard` params, `DboardConfig`, `CypherKey`, `WebauthnConfig`, the routes (`blackcube/dboard` `config/routes.php`), the database connection, the view renderer injections, the translator sources, the asset manager paths. The RBAC `ManagerInterface` is bound by default to `Yiisoft\Rbac\Manager` by `yiisoft/rbac` (`config/di.php:9`); the host rebinds it (`integration.md`).
+Not bound here, so provided by dboard's own config-plugin or by the host: the `blackcube/dboard` params, `DboardConfig`, `CypherKey`, `WebauthnConfig` (from the config-plugin of `blackcube/webauthn`), the routes (`blackcube/dboard` `config/routes.php`), the database connection, the view renderer injections, the translator sources, the asset manager paths. The RBAC `ManagerInterface` is bound by default to `Yiisoft\Rbac\Manager` by `yiisoft/rbac` (`config/di.php:9`); the host rebinds it (`integration.md`).
 
 ## Mounting on the host
 

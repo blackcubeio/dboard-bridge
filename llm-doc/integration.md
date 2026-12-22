@@ -24,7 +24,8 @@ In that directory the host adds what the sub-application needs and the two packa
 | Need | Where it comes from |
 |---|---|
 | Database connection (`ConnectionInterface`) | host `di`, the same credentials as the host application |
-| `blackcube/dboard` params: `routePrefix`, `oauth2` key paths, `webauthn`, `rbacClasses`, `modules` | host `params` (defaults in `blackcube/dboard` `config/common/params.php`) |
+| `blackcube/dboard` params: `routePrefix`, `oauth2` key paths (`rsPublicKey`, `rsPrivateKey`), `rbacClasses`, `modules` | host `params` (defaults in `blackcube/dboard` `config/common/params.php`) |
+| `blackcube/webauthn` params (passkeys) | host `params` (defaults in `blackcube/webauthn` `config/common/params.php`) |
 | RBAC `ManagerInterface` (direct permissions, `CachedRbacManager`) | host `di` (`blackcube/dboard` `llm-doc/rbac.md`) |
 | `yiisoft/yii-view-renderer` injections (`ViewInjection`), translator sources (`Dboard::getI18nSources()`), `yiisoft/db-migration` namespace | host `params` / `di` (`blackcube/dboard` `llm-doc/integration.md`) |
 | Asset manager `@assets` / `@assetsUrl` aliases and the published directory served by the host web server | host `params` for `yiisoft/assets` and `yiisoft/aliases` |
