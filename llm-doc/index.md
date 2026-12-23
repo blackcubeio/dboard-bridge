@@ -15,10 +15,10 @@
 ## Rules
 
 - One entry point: `DboardBridge::handle()` builds a `HttpApplicationRunner` with `rootPath`, `debug`, `checkEvents: false`, `configDirectory`, and returns `runAndGetResponse($request)` (`src/DboardBridge.php:50-57`). Nothing is cached between calls: each request boots the Yii3 container from the config directory.
-- The host project owns the configuration directory (`dboard/` in the README, `configuration.php` with `di` and `di-web` groups, `README.md:39-64`): the database connection, the `blackcube/dboard` params (route prefix, OAuth2 keys, WebAuthn) and whatever dboard leaves to the application (`blackcube/dboard` `llm-doc/integration.md`). The package config only fills the gaps listed in `bridge.md`.
-- Pass the PSR-7 request when the host framework has already read `php://input` (Laravel, Symfony); Slim can let the runner read the request itself (`src/DboardBridge.php:27-28`, `README.md:147`).
+- The host project owns the configuration directory (`dboard/` in the README, `configuration.php` with the `params`, `di`, `events` and `bootstrap` groups and their web counterparts, `README.md:39-81`): the database connection, the `blackcube/dboard` params (route prefix, OAuth2 keys, WebAuthn) and whatever dboard leaves to the application (`blackcube/dboard` `llm-doc/integration.md`). The package config only fills the gaps listed in `bridge.md`.
+- Pass the PSR-7 request when the host framework has already read `php://input` (Laravel, Symfony); Slim can let the runner read the request itself (`src/DboardBridge.php:27-28`, `README.md:179`).
 - The middleware stack of the sub-application is fixed in `config/web/di/application.php:29-38`: `ErrorCatcher`, `SessionMiddleware`, `MultiVerbParserMiddleware` (dboard), `ContentNegotiatorDataResponseMiddleware`, `RequestCatcherMiddleware`, `Router`; the not-found fallback is the yiisoft `NotFoundHandler`. CSRF is enforced by the dboard routes group itself.
-- The routes are the ones the config-plugin `routes` group collects, dboard's included (`config/web/di/router.php:20-27`); the host mounts the sub-application on the dboard route prefix (`/dboard[/{path:.*}]`, `README.md:76`).
+- The routes are the ones the config-plugin `routes` group collects, dboard's included (`config/web/di/router.php:20-27`); the host mounts the sub-application on the dboard route prefix (`/dboard[/{path:.*}]`, `README.md:93`).
 
 ## Parts
 

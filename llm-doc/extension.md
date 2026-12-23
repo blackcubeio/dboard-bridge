@@ -16,5 +16,5 @@
 |---|---|
 | The runner | `HttpApplicationRunner` constructed inside `handle()` with `checkEvents: false`; no hook to pass another runner or extra bootstrap (`src/DboardBridge.php:50-55`) |
 | Per-request boot | the container is built on every call; no shared kernel between requests |
-| Response type | PSR-7 `ResponseInterface` only; the conversion to the host response type is host code (`README.md:118-124`) |
+| Response type | PSR-7 `ResponseInterface` only; the conversion to the host response type is host code (`README.md:150-156`) |
 | Middleware order | `config/web/di/application.php:29-38`, replaceable as a whole by a host definition, not editable item by item |
