@@ -12,7 +12,7 @@ The package pulls `blackcube/dboard` and the Yii3 packages the sub-application r
 
 - PHP 8.2+
 - `blackcube/dboard ^2.0`
-- `blackcube/assets ^1.0`
+- `blackcube/assets ^2.0`
 - `httpsoft/http-message ^1.1`
 - `psr/http-message ^2.0`
 - `psr/log ^3.0`

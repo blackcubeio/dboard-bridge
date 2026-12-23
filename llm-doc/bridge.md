@@ -27,8 +27,8 @@ Not bound here, so provided by dboard's own config-plugin or by the host: the `b
 
 ## Mounting on the host
 
-Slim (`README.md:72-83`): a catch-all route on the dboard prefix returning `DboardBridge::handle(dirname(__DIR__), debug: true, configDirectory: 'dboard')`; Slim already speaks PSR-7, the response is returned as is.
+Slim (`README.md:89-100`): a catch-all route on the dboard prefix returning `DboardBridge::handle(dirname(__DIR__), debug: true, configDirectory: 'dboard')`; Slim already speaks PSR-7, the response is returned as is.
 
-Laravel (`README.md:90-126`): the Laravel request is rebuilt as a `HttpSoft` server request (method, full URL, `$_SERVER`, query, cookies, parsed body, raw body, headers), passed as `request:`; the PSR-7 response is copied into a Laravel response (body, status, headers). Laravel must exempt the dboard paths from its CSRF check and leave the `PHPSESSID` and `access_token` cookies unencrypted (`README.md:131-134`, whose list also names `_csrf`), otherwise the Yii3 session (which also holds the Yii3 CSRF token, under the `_csrf` session key of `yiisoft/csrf` `SessionCsrfTokenStorage`, the default storage) and the JWT cookie of `JwtAuthMiddleware` are unreadable by the sub-application.
+Laravel (`README.md:107-158`): the Laravel request is rebuilt as a `HttpSoft` server request (method, full URL, `$_SERVER`, query, cookies, parsed body, raw body, headers, uploaded files), passed as `request:`; the PSR-7 response is copied into a Laravel response (body, status, headers). Laravel must exempt the dboard paths from its CSRF check and leave the `PHPSESSID`, `access_token` and `refresh_token` cookies unencrypted (`README.md:163-166`), otherwise the Yii3 session (which also holds the Yii3 CSRF token, under the `_csrf` session key of `yiisoft/csrf` `SessionCsrfTokenStorage`, the default storage) and the JWT cookies of `JwtAuthMiddleware` are unreadable by the sub-application.
 
-Both snippets guard the mount with `class_exists(DboardBridge::class)` so the application still runs when the admin panel is not installed (`README.md:46-48`, `:75`, `:93`).
+Both snippets guard the mount with `class_exists(DboardBridge::class)` so the application still runs when the admin panel is not installed (`README.md:46-53`, `:92`, `:111`).

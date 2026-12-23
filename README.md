@@ -43,23 +43,40 @@ Create a `dboard/` config directory at your project root with a `configuration.p
 
 declare(strict_types=1);
 
-if (!class_exists(\Blackcube\DboardBridge\DboardBridge::class)) {
-    return [];
+if (class_exists(\Blackcube\DboardBridge\DboardBridge::class) === false) {
+    return [
+        'config-plugin' => [],
+        'config-plugin-options' => [
+            'source-directory' => 'dboard',
+        ],
+    ];
 }
 
 return [
     'config-plugin' => [
+        'params' => 'common/params.php',
+        'params-web' => [
+            '$params',
+            'web/params.php',
+        ],
         'di' => 'common/di/*.php',
         'di-web' => [
             '$di',
             'web/di/*.php',
         ],
+        'events' => [],
+        'events-web' => ['$events'],
+        'bootstrap' => [],
+        'bootstrap-web' => '$bootstrap',
     ],
     'config-plugin-options' => [
         'source-directory' => 'dboard',
     ],
 ];
 ```
+
+The `$params`, `$di`, `$events` and `$bootstrap` entries pull the common groups, where dboard declares its parameters
+and bootstrap, into the web groups the runner reads: see [docs/installation.md](docs/installation.md).
 
 The host project must provide DB connection, OAuth2 params and dboard params in this config directory.
 
@@ -89,11 +106,13 @@ Requires manual PSR-7 conversion:
 
 ```php
 use Blackcube\DboardBridge\DboardBridge;
+use Illuminate\Http\UploadedFile;
 
 if (class_exists(DboardBridge::class)) {
     Route::any('/dboard/{path?}', function (Request $request) {
         $psrFactory = new \HttpSoft\Message\ServerRequestFactory();
         $streamFactory = new \HttpSoft\Message\StreamFactory();
+        $uploadedFileFactory = new \HttpSoft\Message\UploadedFileFactory();
         $psrRequest = $psrFactory->createServerRequest(
             $request->method(),
             $request->fullUrl(),
@@ -107,6 +126,19 @@ if (class_exists(DboardBridge::class)) {
         foreach ($request->headers->all() as $name => $values) {
             $psrRequest = $psrRequest->withHeader($name, $values);
         }
+        $uploadedFiles = [];
+        foreach ($request->allFiles() as $name => $file) {
+            if ($file instanceof UploadedFile) {
+                $uploadedFiles[$name] = $uploadedFileFactory->createUploadedFile(
+                    $streamFactory->createStreamFromFile($file->getRealPath()),
+                    $file->getSize(),
+                    $file->getError(),
+                    $file->getClientOriginalName(),
+                    $file->getClientMimeType(),
+                );
+            }
+        }
+        $psrRequest = $psrRequest->withUploadedFiles($uploadedFiles);
 
         $psr = DboardBridge::handle(
             base_path(),
@@ -115,7 +147,7 @@ if (class_exists(DboardBridge::class)) {
             request: $psrRequest,
         );
 
-        $response = response($psr->getBody()->getContents(), $psr->getStatusCode());
+        $response = response((string) $psr->getBody(), $psr->getStatusCode());
         foreach ($psr->getHeaders() as $name => $values) {
             foreach ($values as $value) {
                 $response->headers->set($name, $value, false);
@@ -130,7 +162,7 @@ Laravel also requires CSRF and cookie exemptions in `bootstrap/app.php`:
 
 ```php
 $middleware->validateCsrfTokens(except: ['dboard/*', 'dboard']);
-$middleware->encryptCookies(except: ['PHPSESSID', 'access_token', '_csrf']);
+$middleware->encryptCookies(except: ['PHPSESSID', 'access_token', 'refresh_token']);
 ```
 
 ## API
