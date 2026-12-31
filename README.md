@@ -1,9 +1,9 @@
 # Blackcube DBoard Bridge
 
-Bridge for running the Blackcube admin panel (dboard) inside non-Yii3 frameworks. Boots a Yii3 sub-application, handles the request, returns a PSR-7 response.
-
 [![License](https://img.shields.io/badge/license-BSD--3--Clause-blue.svg)](LICENSE.md)
 [![Packagist Version](https://img.shields.io/packagist/v/blackcube/dboard-bridge.svg)](https://packagist.org/packages/blackcube/dboard-bridge)
+
+Bridge for running the Blackcube admin panel (dboard) inside non-Yii3 frameworks. Boots a Yii3 sub-application, handles the request, returns a PSR-7 response.
 
 ## Where dboard-bridge sits
 
@@ -29,6 +29,14 @@ Bridge for running the Blackcube admin panel (dboard) inside non-Yii3 frameworks
                  ↓
                  DB
 ```
+
+## Requirements
+
+- PHP 8.2+
+
+## Getting started
+
+The [Slim](https://github.com/blackcubeio/slim-starter) and [Laravel](https://github.com/blackcubeio/laravel-starter) starters show this wiring: install the bridge there and the panel answers under `/dboard`.
 
 ## Quickstart
 
@@ -82,6 +90,8 @@ The host project must provide DB connection, OAuth2 params and dboard params in 
 
 ## Integration
 
+Both examples pass `debug: false`. Take the value from your environment: in debug mode the container definitions are validated and the error pages show the exception details.
+
 ### Slim
 
 Native PSR-7 — no conversion needed:
@@ -93,7 +103,7 @@ if (class_exists(DboardBridge::class)) {
     $app->any('/dboard[/{path:.*}]', function () {
         return DboardBridge::handle(
             dirname(__DIR__),
-            debug: true,
+            debug: false,
             configDirectory: 'dboard',
         );
     });
@@ -142,7 +152,7 @@ if (class_exists(DboardBridge::class)) {
 
         $psr = DboardBridge::handle(
             base_path(),
-            debug: true,
+            debug: false,
             configDirectory: 'dboard',
             request: $psrRequest,
         );
@@ -177,6 +187,15 @@ DboardBridge::handle(
 ```
 
 The `request` parameter is recommended when the host framework consumes `php://input` before Yii3 can read it (Laravel, Symfony). Slim passes PSR-7 natively.
+
+## Documentation
+
+- [Overview](docs/index.md)
+- [Installation](docs/installation.md) — requirements, the configuration directory of the host
+- [Bridge](docs/bridge.md) — `DboardBridge::handle()`
+- [Integration](docs/integration.md) — what the host configuration directory provides
+- [Extension](docs/extension.md) — what the host can change
+- [llm-doc/](llm-doc/index.md) for LLMs
 
 ## License
 
